@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🥚 H&E Alimentos Orgánicos - Delivery CABA</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+        body { background: #f9fff9; color: #2a5c2a; }
+        
+        /* Header */
+        .header { 
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+            color: white; 
+            padding: 25px 20px; 
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .header h1 { 
+            margin-bottom: 10px; 
+            font-size: 2.2rem;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+        .header p { 
+            margin: 8px 0;
+            opacity: 0.95;
+        }
+        
+        /* WhatsApp Fijo */
+        .whatsapp-fijo {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #25D366;
+            color: white;
+            padding: 16px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 6px 15px rgba(37, 211, 102, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .whatsapp-fijo:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.6);
+        }
+        
+        /* Banner de Envío */
+        .envio-banner {
+            background: #FF9800;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        /* Categorías */
+        .categorias {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 20px;
+            flex-wrap: wrap;
+            background: white;
+            border-bottom: 2px solid #e8f5e9;
+        }
+        .categoria-btn {
+            background: #e8f5e9;
+            border: 2px solid #4CAF50;
+            padding: 10px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #2E7D32;
+            transition: all 0.3s;
+        }
+        .categoria-btn.active,
+        .categoria-btn:hover {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        /* Productos */
+        .productos { 
+            padding: 30px 20px; 
+            max-width: 1200px; 
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        .producto {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #e0e0e0;
+        }
+        .producto:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        .producto-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+            border-bottom: 3px solid #4CAF50;
+        }
+        .producto-contenido {
+            padding: 20px;
+        }
+        .producto h2 { 
+            color: #2E7D32;
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+        .producto-desc {
+            color: #666;
+            margin: 10px 0;
+            line-height: 1.5;
+            font-size: 0.95rem;
+        }
+        .producto-detalle {
+            background: #f9fff9;
+            padding: 8px 12px;
+            border-radius: 5px;
+            margin: 8px 0;
+            font-size: 0.9rem;
+            color: #555;
+        }
+        .precio { 
+            color: #FF5722; 
+            font-size: 1.6rem; 
+            font-weight: bold; 
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .precio-old {
+            font-size: 1rem;
+            color: #999;
+            text-decoration: line-through;
+        }
+        
+        /* Botón Pedir */
+        .btn-pedir {
+            background: linear-gradient(to right, #4CAF50, #2E7D32);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .btn-pedir:hover {
+            background: linear-gradient(to right, #3d8b40, #1b5e20);
+            transform: scale(1.02);
+        }
+        
+        /* Pedido Rápido */
+        .pedido-rapido {
+            background: white;
+            padding: 25px;
+            margin: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border: 2px solid #4CAF50;
+        }
+        .pedido-rapido h2 {
+            color: #2E7D32;
+            margin-bottom: 20px;
+        }
+        .rapido-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        /* Info Entrega */
+        .info { 
+            background: #e8f5e9; 
+            padding: 30px 25px; 
+            margin: 30px 20px; 
+            border-radius: 15px;
+            border-left: 5px solid #4CAF50;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        .info-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+        }
+        .info-box h3 {
+            color: #2E7D32;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Footer */
+        .footer { 
+            background: linear-gradient(135deg, #2d5016 0%, #1a3310 100%);
+            color: white; 
+            text-align: center; 
+            padding: 40px 20px; 
+            margin-top: 50px;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: left;
+        }
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .footer-section h3 {
+            color: #4CAF50;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        .redes-sociales {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .red-social {
+            background: #4CAF50;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+        .red-social:hover {
+            transform: scale(1.1);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.8rem; }
+            .productos { grid-template-columns: 1fr; }
+            .categorias { gap: 10px; }
+            .categoria-btn { padding: 8px 15px; font-size: 0.9rem; }
+            .precio { font-size: 1.4rem; }
+            .whatsapp-fijo { bottom: 15px; right: 15px; padding: 12px 20px; }
+        }
+        
+        @media (max-width: 480px) {
+            .header { padding: 20px 15px; }
+            .producto-img { height: 180px; }
+            .rapido-grid { grid-template-columns: 1fr; }
+            .info { margin: 20px 10px; padding: 20px 15px; }
+        }
+    </style>
+    <!-- Agregar Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- WhatsApp Fijo -->
+    <a href="https://wa.me/5491128323597?text=Hola%20H%26E%20Alimentos%20Orgánicos,%20quiero%20hacer%20un%20pedido" 
+       class="whatsapp-fijo" target="_blank">
+       <i class="fab fa-whatsapp"></i> Pedir por WhatsApp
+    </a>
+
+    <!-- Header -->
+    <div class="header">
+        <h1>🥚🌱 H&E Alimentos Orgánicos a Domicilio</h1>
+        <p>Productos 100% Naturales • Frescos • Saludables</p>
+        <p><i class="fas fa-truck"></i> Entregamos en todo CABA • <i class="fas fa-gift"></i> Envío gratis desde $20.000</p>
+    </div>
+
+    <!-- Banner de Envío -->
+    <div class="envio-banner">
+        <i class="fas fa-shipping-fast"></i> ¡ENTREGA EN EL DÍA EN CABA! • PEDIDOS: LUNES A SÁBADO 10:00 - 20:00
+    </div>
+
+    <!-- Categorías -->
+    <div class="categorias">
+        <button class="categoria-btn active" onclick="filtrarProductos('todos')">Todos los Productos</button>
+        <button class="categoria-btn" onclick="filtrarProductos('huevos')">🥚 Huevos Orgánicos</button>
+        <button class="categoria-btn" onclick="filtrarProductos('frutos')">🌰 Frutos Secos</button>
+        <button class="categoria-btn" onclick="filtrarProductos('vegano')">🍔 Vegano</button>
+    </div>
+
+    <!-- Pedido Rápido -->
+    <div class="pedido-rapido">
+        <h2><i class="fas fa-bolt"></i> PEDIDOS RÁPIDOS</h2>
+        <div class="rapido-grid">
+            <button class="btn-pedir" onclick="pedirRapido('Huevos Orgánicos - $5.900')">
+                <i class="fas fa-egg"></i> Docena Huevos - $5.900
+            </button>
+            <button class="btn-pedir" onclick="pedirRapido('Frutos Secos 500g - $7.000')">
+                <i class="fas fa-seedling"></i> Frutos Secos 500g - $7.000
+            </button>
+            <button class="btn-pedir" onclick="pedirRapido('Milanesas Veganas 1kg - $17.000')">
+                <i class="fas fa-leaf"></i> Milanesas Veganas 1kg - $17.000
+            </button>
+        </div>
+    </div>
+
+    <!-- Productos -->
+    <div class="productos" id="productos-container">
+        <!-- Huevos Orgánicos -->
+        <div class="producto" data-categoria="huevos">
+            <img src="https://i.ibb.co/1tNq5h0Y/Huevos.jpg" 
+                 alt="Huevos Orgánicos" class="producto-img">
+            <div class="producto-contenido">
+                <h2>🥚 Huevos Orgánicos Premium</h2>
+                <p class="producto-desc">Huevos frescos de gallinas criadas en libertad. Sin hormonas, antibióticos ni químicos.</p>
+                <div class="producto-detalle">
+                    <strong><i class="fas fa-box"></i> Presentación:</strong> Docena (12 unidades)
+                </div>
+                <div class="producto-detalle">
+                    <strong><i class="fas fa-home"></i> Origen:</strong> Granja familiar certificada
+                </div>
+                <div class="producto-detalle">
+                    <strong><i class="fas fa-heart"></i> Beneficios:</strong> Alto en Omega-3 y vitamina D
+                </div>
+                <div class="precio">
+                    $5.900 ARS
+                    <span class="precio-old">$6.500</span>
+                </div>
+                <button class="btn-pedir" onclick="pedirProducto('Huevos Orgánicos Premium', 5900)">
+                    <i class="fas fa-shopping-cart"></i> Pedir Ahora
+                </button>
+            </div>
+        </div>
+        
+        <!-- Frutos Secos Mixtos -->
+        <div class="producto" data-categoria="frutos">
+            <img src="https://i.ibb.co/ccX8Cqh6/Mix-Frutossecos.jpg" 
+                 alt="Frutos Secos Mixtos" class="producto-img">
+            <div class="producto-contenido">
+                <h2>🫘 Mezcla Premium de Frutos Secos</h2>
+                <p class="producto-desc">Deliciosa combinación de almendras, nueces, castañas. 100% natural, sin sal añadida, sin conservantes.</p>
+                <div class="producto-detalle">
+                    <strong><i class="fas fa-weight"></i> Peso:</strong> Bolsa de 500g
+                </div>
+                <div class="producto-detalle">
+                    <strong><i class="fas fa-seedling"></i> Características:</strong> Sin gluten • Vegano • Crudo
+                </div>
+                <div class="producto-detalle">
+                    <strong><i class="fas fa-star"></i> Calidad:</strong> Grado premium, selección manual
+                </div>
+                <div class="precio">
+                    $7.000 ARS
+                    <span class="precio-old">$7.500</span>
+                </div>
+                <button class="btn-pedir" onclick="pedirProducto('Mezcla Premium Frutos Secos 500g', 7000)">
+                    <i class="fas fa-shopping-cart"></i> Pedir Ahora
+                </button>
+            </div>
+        </div>
+        
+        <!-- Milanesas Veganas -->
+        <div class="producto" data-categoria="vegano">
+            <img src="https://i.ibb.co/B2cXrj6m/Milanesas.jpg" 
+                 alt="Milanesas Veganas" class="producto-img">
+            <div class="producto-contenido">
+                <h2>🫓 Milanesas Veganas Orgánicas</h2>
+                <p class="producto-desc">Elaboradas con legumbres, cereales y especias naturales. Alto contenido proteico, sin soja, sin conservantes.</p>
+                <div class="producto-detalle">
+                    <strong><i class="fas fa-box"></i> Presentación:</strong> Pack de 1kg (4-5 unidades)
+                </div>
+                <div class="producto-detalle">
+                    <strong><i class="fas fa-leaf"></i> Ingredientes:</strong> Lentejas, avena, especias naturales
+                </div>
+                <div class="producto-detalle">
+                    <strong><i class="fas fa-clock"></i> Preparación:</strong> Listas para cocinar
+                </div>
+                <div class="precio">
+                    $17.000 ARS
+                    <span class="precio-old">$18.500</span>
+                </div>
+                <button class="btn-pedir" onclick="pedirProducto('Milanesas Veganas Orgánicas 1kg', 17000)">
+                    <i class="fas fa-shopping-cart"></i> Pedir Ahora
+                </button>
+            </div>
+        </div>
+        
+        <!-- Pack Promocional -->
+        <div class="producto" data-categoria="todos">
+            <img src="https://i.ibb.co/RGX47stY/Pack-Saludable-Semanal.jpg" 
+                 alt="Pack Saludable" class="producto-img">
+            <div class="producto-contenido">
+                <h2>🍱 Pack Saludable Semanal</h2>
+                <p class="producto-desc">¡La combinación perfecta! Todo lo que necesitas para una semana de alimentación saludable y balanceada.</p>
+                <div class="producto-detalle">
+                    <strong><i class="fas fa-box-open"></i> Incluye:</strong> 1 docena huevos + 500g frutos secos + 1kg milanesas veganas
+                </div>
+                <div class="producto-detalle">
+                    <strong><i class="fas fa-truck"></i> Beneficio:</strong> ENVÍO GRATIS + Regalo sorpresa
+                </div>
+                <div class="producto-detalle">
+                    <strong><i class="fas fa-piggy-bank"></i> Ahorro:</strong> $3.900 vs comprar por separado
+                </div>
+                <div class="precio">
+                    $30.000 ARS
+                    <span class="precio-old">$32.800</span>
+                </div>
+                <button class="btn-pedir" onclick="pedirProducto('Pack Saludable Semanal', 30000)">
+                    <i class="fas fa-gift"></i> Pedir Pack
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Info Importante -->
+    <div class="info">
+        <h2 style="color: #2E7D32; text-align: center; margin-bottom: 25px;">
+            <i class="fas fa-info-circle"></i> INFORMACIÓN IMPORTANTE
+        </h2>
+        
+        <div class="info-grid">
+            <div class="info-box">
+                <h3><i class="fas fa-shopping-cart"></i> Cómo Pedir</h3>
+                <p>1. <strong>Elige</strong> tus productos favoritos</p>
+                <p>2. <strong>Haz clic</strong> en "Pedir Ahora"</p>
+                <p>3. <strong>Confirma</strong> por WhatsApp tu pedido y dirección</p>
+                <p>4. <strong>Recibe</strong> en tu hogar en 24-48 horas</p>
+            </div>
+            
+            <div class="info-box">
+                <h3><i class="fas fa-map-marker-alt"></i> Zonas de Entrega</h3>
+                <p><strong>ENTREGA GRATIS:</strong> Todo Capital Federal</p>
+                <p><strong>ZONAS PRINCIPALES:</strong> Palermo, Recoleta, Belgrano, Nuñez, Caballito, Almagro, Villa Crespo, Boedo</p>
+                <p><strong>OTRAS ZONAS:</strong> Consultar disponibilidad y costo</p>
+                <p><strong>HORARIO:</strong> Lunes a Sábado 12:00 - 20:00</p>
+            </div>
+            
+            <div class="info-box">
+                <h3><i class="fas fa-phone-alt"></i> Contacto Directo</h3>
+                <p><strong><i class="fab fa-whatsapp"></i> WhatsApp:</strong> +54 9 11 2832-3597</p>
+                <p><strong><i class="fas fa-phone"></i> Teléfono:</strong> +54 9 11 2505-7311</p>
+                <p><strong><i class="fas fa-clock"></i> Atención:</strong> Lunes a Sábado 10:00 - 21:00</p>
+            </div>
+            
+            <div class="info-box">
+                <h3><i class="fas fa-award"></i> Nuestros Compromisos</h3>
+                <p>✅ Productos 100% orgánicos certificados</p>
+                <p>✅ Empaques ecológicos y biodegradables</p>
+                <p>✅ Comercio justo con productores locales</p>
+                <p>✅ Frescura garantizada, entregamos máximo 48h</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">🥚🌱 H&E Alimentos Orgánicos</div>
+                <p>Llevamos frescura y calidad a tu hogar. Productos orgánicos, naturales y saludables directo a tu puerta.</p>
+                <div class="redes-sociales">
+                    <a href="https://wa.me/5491128323597" class="red-social"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Productos Destacados</h3>
+                <p>🥚 Huevos Orgánicos</p>
+                <p>🌰 Frutos Secos Premium</p>
+                <p>🍔 Milanesas Veganas</p>
+                <p>🎁 Packs Promocionales</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Información Legal</h3>
+                <p>© 2024 H&E Alimentos Orgánicos</p>
+                <p>Todos los derechos reservados</p>
+                <p>Capital Federal, Argentina</p>
+                <p><small>Los precios pueden variar sin previo aviso</small></p>
+            </div>
+        </div>
+        
+        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.2);">
+            <p><i class="fas fa-heart" style="color: #ff6b6b;"></i> Hecho con amor para una alimentación más saludable y consciente</p>
+        </div>
+    </div>
+
+    <script>
+        // Función para pedir productos
+        function pedirProducto(producto, precio) {
+            let mensaje = `¡Hola H&E Alimentos Orgánicos!%0A%0AQuiero pedir:%0A📦 *${producto}*%0A💰 Precio: $${precio.toLocaleString('es-AR')} ARS%0A%0APor favor, necesito:%0A• Confirmar disponibilidad%0A• Coordinar horario de entrega%0A• Informar métodos de pago%0A%0A¡Muchas gracias!`;
+            let telefono = '5491128323597';
+            
+            window.open(`https://wa.me/${telefono}?text=${mensaje}`, '_blank');
+            
+            // Mostrar mensaje amigable
+            setTimeout(() => {
+                alert("✅ ¡Excelente elección! Ya se abrió WhatsApp para que completes tu pedido. Solo confirma el mensaje y cuéntanos tu dirección.");
+            }, 300);
+        }
+        
+        // Función para pedidos rápidos
+        function pedirRapido(producto) {
+            pedirProducto(producto, 0);
+        }
+        
+        // Filtrar productos por categoría
+        function filtrarProductos(categoria) {
+            const productos = document.querySelectorAll('.producto');
+            const botones = document.querySelectorAll('.categoria-btn');
+            
+            // Actualizar botones activos
+            botones.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Mostrar/ocultar productos
+            productos.forEach(producto => {
+                if (categoria === 'todos' || producto.dataset.categoria === categoria) {
+                    producto.style.display = 'block';
+                    setTimeout(() => {
+                        producto.style.opacity = '1';
+                        producto.style.transform = 'translateY(0)';
+                    }, 10);
+                } else {
+                    producto.style.opacity = '0';
+                    producto.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        producto.style.display = 'none';
+                    }, 300);
+                }
+            });
+        }
+        
+        // Botón flotante de WhatsApp
+        document.querySelector('.whatsapp-fijo').addEventListener('click', function(e) {
+            e.preventDefault();
+            let mensaje = "¡Hola H&E Alimentos Orgánicos! Vi su página web y quiero hacer un pedido. ¿Podrían ayudarme?";
+            let url = `https://wa.me/5491128323597?text=${encodeURIComponent(mensaje)}`;
+            window.open(url, '_blank');
+        });
+        
+        // Mensaje de bienvenida
+        window.onload = function() {
+            console.log("🛒 H&E Alimentos Orgánicos - Página lista para recibir pedidos!");
+            
+            // Efecto de carga suave
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                document.body.style.transition = 'opacity 0.5s';
+                document.body.style.opacity = '1';
+            }, 100);
+        }
+    </script>
+</body>
+</html>
